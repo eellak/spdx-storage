@@ -37,7 +37,7 @@ class ConfigManager:
         with self.path.open("rb") as config_file:
             raw_data = tomllib.load(config_file)
 
-        self._data = {str(key): str(value) for key, value in raw_data.items()}
+        self._data = {self._resolve_key(str(key)): str(value) for key, value in raw_data.items()}
 
     def get(self, key: str) -> str | None:
         resolved_key = self._resolve_key(key)
