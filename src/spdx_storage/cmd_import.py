@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING
 
 import ijson
 import orjson
+from rdf_triplestore import Triplestore
 from rdflib import Graph
-from triplestore import Triplestore
 
 from .cmd_config import _resolve_config_path
 from .config import ConfigManager
@@ -46,10 +46,10 @@ def do_import(input_file: str, config_file: str | None = None) -> int:
     config = ConfigManager(config_path)
 
     triplestore_config = {}
-    for config_key in ("name", "graph", "conn_url", "auth"):
+    for config_key, store_key in (("name", "name"), ("graph", "graph"), ("conn_url", "base_url"), ("auth", "auth")):
         value = config.get(config_key)
         if value is not None:
-            triplestore_config[config_key] = value
+            triplestore_config[store_key] = value
 
     store = Triplestore(config.get("backend"), config=triplestore_config)
 
