@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING
 
 import ijson
 import orjson
+from rdf_triplestore import Triplestore
 from rdflib import Graph
-from triplestore import Triplestore
 
 from .cmd_config import _resolve_config_path
 from .config import ConfigManager

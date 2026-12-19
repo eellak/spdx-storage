@@ -9,8 +9,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from rdf_triplestore import Triplestore
 from rdflib import BNode, Graph, URIRef
-from triplestore import Triplestore
 
 from .cmd_config import _resolve_config_path
 from .config import ConfigManager
